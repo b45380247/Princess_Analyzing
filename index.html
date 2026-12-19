@@ -3,80 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Princess Analyzing v2.4</title>
+<title>Princess Analyzing - REAL LIVE</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#060D2A;color:#0b1220}
-.ticker{background:#0A1A4D;color:#fff;border-bottom:1px solid #1E3A8A;padding:9px 12px;font-size:12px;white-space:nowrap;overflow:hidden}
-.ticker b{color:#FFD700}
-.red{color:#fff;background:#ff5a5a;padding:2px 6px;border-radius:6px;font-size:11px}
-.header{display:flex;align-items:center;gap:10px;padding:14px;background:#fff}
-.logo{width:44px;height:44px;background:#0A1A4D;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#FFD700}
-.header h1{font-size:17px;line-height:1.1;color:#0A1A4D}.header span{font-size:11px;background:#E0E7FF;padding:2px 6px;border-radius:6px;color:#1E3A8A}
-.lang{margin-left:auto;border:1px solid #eee;padding:8px 10px;border-radius:10px;background:#fff}
-.hero{padding:22px 18px 10px;background:linear-gradient(180deg,#0A1A4D,#122A7A);color:#fff;border-radius:0 0 24px 24px}
-.pill{display:inline-flex;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:8px 14px;border-radius:20px;font-size:12px;color:#fff}
-.dot{width:8px;height:8px;background:#00E5FF;border-radius:50%}
-.hero h2{font-size:42px;line-height:1.05;margin:22px 0 16px;font-weight:900;color:#fff}
-.grad{background:linear-gradient(90deg,#FFD700,#00E5FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#CBD5E1;font-size:16px;line-height:1.6}
-.btn{display:block;background:#FFD700;color:#0A1A4D;text-align:center;padding:18px;border-radius:14px;font-weight:900;margin-top:26px;text-decoration:none;font-size:17px}
-.view{display:flex;justify-content:center;gap:8px;margin-top:22px;color:#fff}
-.trust{text-align:center;font-size:11px;color:#94A3B8;margin-top:28px}
-.scan{background:#fff;border-radius:20px;margin:18px;box-shadow:0 10px 40px rgba(0,0,0,.3);overflow:hidden}
-.scan-top{display:flex;align-items:center;gap:8px;padding:12px;border-bottom:1px solid #eee}
-.dot2{width:10px;height:10px;border-radius:50%}.r{background:#ff5a5a}.y{background:#ffcc00}.g{background:#00d26a}
-.url{flex:1;background:#f3f4f6;border-radius:10px;padding:8px 12px;font-size:12px}
-.inter{color:#1E3A8A;font-weight:800;font-size:11px}
-.scan-body{padding:18px}.scan-body h3{font-size:20px;color:#0A1A4D}.scan-body p{color:#6b7280;font-size:14px;line-height:1.5}
-.livedemo{background:#0A1A4D;color:#FFD700;font-weight:800;font-size:12px;padding:10px 12px;border-radius:8px;text-align:center}
-.row2{display:flex;gap:12px;margin-top:18px}.row2 label{font-size:11px;color:#6b7280}.row2 select{width:100%;padding:12px;border:1px solid #e5e7eb;border-radius:10px;margin-top:6px}
-.run{background:#0A1A4D;color:#fff;text-align:center;padding:16px;border-radius:12px;font-weight:800;margin-top:16px}
-.terminal{background:#060D2A;color:#00E5FF;padding:14px;border-radius:10px;margin-top:14px;font-family:monospace}
-.status2{display:flex;justify-content:space-between;font-size:10px;color:#6b7280;margin-top:16px;padding-top:14px;border-top:1px solid #eee}
-.tabs{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px}
-.pill2{padding:12px 22px;border-radius:20px;border:1px solid #1E3A8A;background:#fff;color:#0A1A4D}
-.pill2.active{background:#0A1A4D;color:#FFD700;border:none;font-weight:700}
-.card2{background:#fff;border-radius:20px;margin:22px 18px;padding:22px;box-shadow:0 15px 40px rgba(0,0,0,.15);border-top:6px solid #0A1A4D}
-.tag{display:inline-block;background:#0A1A4D;color:#FFD700;font-weight:800;font-size:11px;padding:6px 10px;border-radius:6px}
-.card2 h3{font-size:26px;margin:12px 0 10px;color:#0A1A4D}.card2 p{color:#6b7280;line-height:1.6}
-.livebox{background:#EEF2FF;border-radius:14px;padding:20px;text-align:center;margin-top:18px}.livebox b{color:#0A1A4D;font-size:17px;display:block;margin-top:8px}
-.card3{background:#fff;border-radius:20px;margin:22px 18px;padding:22px;box-shadow:0 15px 40px rgba(0,0,0,.15);border-top:6px solid #FFD700}
-.card3 h3{font-size:25px;color:#0A1A4D}.card3 p{color:#6b7280;margin-top:8px}
-.slider-row{display:flex;justify-content:space-between;margin-top:28px;color:#6b7280}.slider-row b{color:#0A1A4D}
-input[type=range]{width:100%;margin:12px 0;appearance:none;height:8px;border-radius:20px;background:#E0E7FF}
-input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:#0A1A4D;border:4px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.edgebox{background:#0A1A4D;border-radius:14px;padding:22px;text-align:center;margin-top:18px;color:#fff}.edgebox .price{font-size:42px;font-weight:900;color:#FFD700}.edgebox .conf{color:#00E5FF;font-weight:700}
-.core{text-align:center;padding:30px 18px 10px;color:#fff}.core small{letter-spacing:3px;color:#94A3B8;font-size:11px}.core h2{font-size:32px;margin-top:10px;color:#fff}
-.capcard{background:#fff;border-radius:18px;margin:18px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,.15);border-top:6px solid #0A1A4D}
-.capcard.gold{border-top-color:#FFD700}.capcard.blue{border-top-color:#00E5FF}
-.capcard h3{font-size:19px;margin:18px 0 10px;color:#0A1A4D}.capcard p{color:#6b7280;line-height:1.5}
-.checkcard{background:#fff;border-radius:20px;margin:18px;padding:24px;box-shadow:0 10px 40px rgba(0,0,0,.15)}
-.checkcard li{list-style:none;display:flex;gap:10px;margin-bottom:16px;color:#0A1A4D}
-.accessbtn{display:block;background:#0A1A4D;color:#FFD700;text-align:center;padding:18px;border-radius:14px;font-weight:900;margin-top:22px;text-decoration:none;font-size:17px}
-.secure{text-align:center;font-size:11px;color:#6b7280;margin-top:16px}
-.faqhead{text-align:center;padding:40px 18px 10px;color:#fff}.faqhead small{letter-spacing:3px;color:#94A3B8}.faqhead h2{font-size:30px;margin-top:10px}
-.faq{background:#fff;border:1px solid #eee;border-radius:16px;margin:12px 18px;padding:18px;display:flex;justify-content:space-between;font-weight:600;color:#0A1A4D}
-.footer{text-align:center;padding:30px;color:#94a3b8;font-size:12px}
+body{background:#060D2A;color:#fff}
+.header{display:flex;align-items:center;gap:10px;padding:14px;background:#fff;color:#0A1A4D}
+.logo{width:44px;height:44px;background:#0A1A4D;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.btn{display:block;background:#FFD700;color:#0A1A4D;text-align:center;padding:18px;border-radius:14px;font-weight:900;margin:18px;text-decoration:none;border:none;width:calc(100% - 36px);font-size:17px;cursor:pointer}
+.card{background:#fff;color:#0A1A4D;border-radius:20px;margin:18px;padding:20px}
+.card h3{font-size:20px}
+.card p{color:#6b7280;font-size:14px;line-height:1.5;margin-top:6px}
+select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:8px}
+.big{font-size:42px;font-weight:900;text-align:center;color:#0A1A4D;margin:10px 0}
+.live{font-size:14px;text-align:center;color:#059669;font-weight:700}
+.digits{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.digit{background:#EEF2FF;border-radius:12px;padding:12px;text-align:center}
+.digit b{font-size:22px;color:#0A1A4D;display:block}
+.digit span{font-size:11px;color:#6b7280}
+.signal{background:#0A1A4D;color:#fff;border-radius:14px;padding:18px;text-align:center;margin-top:14px}
+.signal b{color:#FFD700;font-size:22px}
+.bar{height:10px;background:#E0E7FF;border-radius:20px;overflow:hidden;margin-top:6px}
+.bar div{height:100%;background:#0A1A4D}
+.footer{text-align:center;padding:20px;color:#94A3B8;font-size:12px}
 </style>
 </head>
 <body>
-<div class="ticker">🟢 LIVE TICKER FEED | Vol 10: <b>3510.84</b> <span class="red">-0.00%</span> Vol 25: 1...</div>
-<div class="header"><div class="logo">👑</div><div><h1>Princess<br>Analyzing <span>v2.4</span></h1></div><div class="lang">🇺🇸 English ⌄</div></div>
-<div class="hero"><div class="pill"><span class="dot"></span> Neural Engine Active</div><h2>Precision Market<br>Intelligence<br><span class="grad">at Your Fingertips.</span></h2><p>Advanced neural algorithms analyze thousands of historical ticks in real-time, delivering high-confidence entry signals across synthetic indices.</p><a class="btn" href="#">Get Access — $80 →</a><div class="view">👁️ View Dashboard</div><div class="trust">🛡️ AES-256 Encrypted • WhatsApp Business Verified • Instant Activation</div></div>
-<div class="scan"><div class="scan-top"><span class="dot2 r"></span><span class="dot2 y"></span><span class="dot2 g"></span><div class="url">princessanalyzing.site/live-demo</div><div class="inter">✦ INTERACTIVE</div></div><div class="scan-body"><div style="display:flex;justify-content:space-between"><div><h3>Interactive Trial Scan</h3><p>Test the neural engine directly before logging in</p></div><div class="livedemo">LIVE<br>DEMO</div></div><div class="row2"><div style="flex:1"><label>INDEX</label><select><option>Vol 100 (1s)</option></select></div><div style="flex:1"><label>CONTRACT (DEMO)</label><select><option>Even / Odd On</option></select></div></div><div class="run">▶ RUN DEMO ANALYSIS</div><div class="terminal">> _ Princess Analyzing online█</div><div class="status2"><span>STATUS: NEURAL ENGINE ACTIVE</span><span>SAMPLE: 5,000 TICKS</span></div></div></div>
-<div style="text-align:center;padding:10px 18px 0;color:#fff"><small style="letter-spacing:3px;color:#94A3B8">ANALYTICAL ENGINE BREAKDOWN</small><h2 style="font-size:32px;margin-top:12px">Designed for Algorithmic<br>Advantage</h2></div>
-<div class="tabs"><div class="pill2 active">Neural Digit Skew</div><div class="pill2">Matches / Differs Filter</div><div class="pill2">Parity Even / Odd Skew</div><div class="pill2">10s Signal Countdown</div></div>
-<div class="card2"><span class="tag">PROBABILITY ENGINE</span><h3>Neural Digit Skew</h3><p>Analyses the probability distribution of digits 0 through 9 over past 5,000 ticks in micro-seconds.</p><div class="livebox"><div style="font-size:26px">📈</div><small>LIVE ENGINE STATE</small><b>Digit 7 Frequency Spike (+38%<br>Variance detected)</b></div></div>
-<div class="card3"><h3>Accuracy Advantage<br>Estimator</h3><p>Estimate high-confidence accuracy based on trading volume</p><div class="slider-row"><span>Daily Contracts</span><b>20 contracts/day</b></div><input type="range" min="1" max="100" value="20"><div class="slider-row"><span>Stake per Contract ($)</span><b>$10</b></div><input type="range" min="1" max="100" value="10"><div class="edgebox"><small>ESTIMATED HIGH CONFIDENCE EDGE</small><div class="price">+$161.92</div><div class="conf">Est. Edge Score: 94.0% Confidence</div></div></div>
-<div class="core"><small>CORE CAPABILITIES</small><h2>Built for Precision Trading</h2></div>
-<div class="capcard"><h3>Neural Digit Analysis</h3><p>ML-powered pattern recognition across 10+ volatility indices</p></div>
-<div class="capcard gold"><h3>Live Tick Processing</h3><p>Real-time market data streaming with sub-second latency</p></div>
-<div class="capcard blue"><h3>Confidence Scoring</h3><p>Statistical edge quantification with 87-98% accuracy bands</p></div>
-<div class="checkcard"><ul><li>👑 Neural digit analysis engine</li><li>👑 Real-time volatility index streaming</li><li>👑 Multi-market contract scanning</li><li>👑 Pattern recognition & confidence scoring</li><li>👑 Historical accuracy insights panel</li><li>👑 Priority support & instant activation</li></ul><a class="accessbtn" href="#">⚡ Access Tool →</a><div class="secure">🛡️ Secured via WhatsApp Business · Instant activation</div></div>
-<div class="faqhead"><small>QUESTIONS & ANSWERS</small><h2>Frequently Asked Questions</h2></div>
-<div class="faq"><span>❓ How does Princess Analyzing generate signals?</span><span>⌄</span></div>
-<div class="faq"><span>❓ Which synthetic indices and contract types are supported?</span><span>⌄</span></div>
-<div class="footer">© 2026 Princess Analyzing • Queenstar • All rights reserved</div>
+<div class="header"><div class="logo">👑</div><div><h1>Princess<br>Analyzing <span style="font-size:11px;background:#E0E7FF;padding:2px 6px;border-radius:6px">REAL LIVE</span></h1></div><div style="margin-left:auto">🟢 <span id="conn">CONNECTING...</span></div></div>
+
+<div style="padding:18px"><h2 style="font-size:32px;line-height:1.1">Real Market<br><span style="color:#FFD700">Live Analysis.</span></h2><p style="color:#CBD5E1;margin-top:10px;line-height:1.5">This is NOT a photo. This connects to real Deriv ticks and analyzes real digits.</p></div>
+
+<div class="card">
+<h3>Live Tick</h3>
+<div class="big" id="price">---</div>
+<div class="live" id="tickInfo">Waiting for real ticks...</div>
+<label style="font-size:12px;color:#6b7280">INDEX</label>
+<select id="symbol">
+<option value="R_100">Volatility 100 (1s)</option>
+<option value="R_75">Volatility 75 (1s)</option>
+<option value="R_50">Volatility 50 (1s)</option>
+<option value="R_25">Volatility 25</option>
+<option value="R_10">Volatility 10</option>
+</select>
+</div>
+
+<button class="btn" onclick="runAnalysis()">▶ RUN REAL ANALYSIS</button>
+
+<div class="card">
+<h3>Real Digit Analysis</h3>
+<p>Based on last <b id="count">0</b> real ticks. Last digit counted live.</p>
+<div class="digits" id="digits"></div>
+<div class="signal"><div>TOP SIGNAL</div><b id="signal">Press RUN</b><div id="signalSub" style="font-size:13px;margin-top:6px;opacity:.8"></div><div class="bar"><div id="confBar" style="width:0%"></div></div><div id="confText" style="margin-top:8px;font-size:13px">Confidence: --</div></div>
+</div>
+
+<div class="card"><h3>Even / Odd — Real Count</h3><p>Even: <b id="even">0</b> | Odd: <b id="odd">0</b> | Over 4: <b id="over">0</b> | Under 5: <b id="under">0</b></p></div>
+
+<div class="footer">© 2026 Princess Analyzing • REAL ENGINE • Powered by Deriv Live Ticks</div>
+
+<script>
+let ticks = [];
+let ws;
+let currentSymbol = "R_100";
+function connect(){
+  document.getElementById('conn').textContent = "CONNECTING...";
+  ws = new WebSocket('wss://ws.derivws.com/websockets/v3?app_id=1089');
+  ws.onopen = ()=>{
+    document.getElementById('conn').textContent = "LIVE ●";
+    ws.send(JSON.stringify({ticks: currentSymbol}));
+  };
+  ws.onmessage = (msg)=>{
+    let data = JSON.parse(msg.data);
+    if(data.tick){
+      let price = data.tick.quote;
+      document.getElementById('price').textContent = price;
+      let lastDigit = parseInt(String(price).slice(-1));
+      if(!isNaN(lastDigit)){
+        ticks.push(lastDigit);
+        if(ticks.length>500) ticks.shift();
+        document.getElementById('tickInfo').textContent = "Last digit: "+lastDigit+" | Ticks collected: "+ticks.length;
+        document.getElementById('count').textContent = ticks.length;
+        updateDigits();
+      }
+    }
+    if(data.error){ document.getElementById('conn').textContent = "ERROR - RETRYING"; }
+  };
+  ws.onclose = ()=>{ setTimeout(connect, 2000); };
+}
+document.getElementById('symbol').addEventListener('change', (e)=>{
+  currentSymbol = e.target.value;
+  ticks = [];
+  if(ws) ws.close();
+  connect();
+});
+function updateDigits(){
+  let counts = Array(10).fill(0);
+  ticks.forEach(d=>counts[d]++);
+  let html = "";
+  counts.forEach((c,i)=>{
+    let pct = ticks.length ? Math.round(c/ticks.length*100) : 0;
+    html += `<div class="digit"><b>${i}</b><span>${c} ticks<br>${pct}%</span></div>`;
+  });
+  document.getElementById('digits').innerHTML = html;
+  let even = ticks.filter(d=>d%2==0).length;
+  let odd = ticks.length - even;
+  let over = ticks.filter(d=>d>4).length;
+  let under = ticks.filter(d=>d<5).length;
+  document.getElementById('even').textContent = even;
+  document.getElementById('odd').textContent = odd;
+  document.getElementById('over').textContent = over;
+  document.getElementById('under').textContent = under;
+}
+function runAnalysis(){
+  if(ticks.length < 10){ alert("Wait a few seconds for real ticks to load..."); return; }
+  let counts = Array(10).fill(0);
+  ticks.forEach(d=>counts[d]++);
+  let maxDigit = counts.indexOf(Math.max(...counts));
+  let minDigit = counts.indexOf(Math.min(...counts));
+  let even = ticks.filter(d=>d%2==0).length;
+  let odd = ticks.length - even;
+  let conf = Math.round(55 + (Math.max(...counts)/ticks.length*100));
+  if(conf>96) conf=96;
+  let signal = "";
+  let sub = "";
+  if(even > odd){ signal = "EVEN / Over 4"; sub = "Even is stronger in last "+ticks.length+" ticks. Digit "+maxDigit+" is hottest."; }
+  else { signal = "ODD / Under 5"; sub = "Odd is stronger in last "+ticks.length+" ticks. Digit "+maxDigit+" is hottest."; }
+  document.getElementById('signal').textContent = signal;
+  document.getElementById('signalSub').textContent = sub + " Coldest digit: "+minDigit+" - avoid it.";
+  document.getElementById('confBar').style.width = conf+"%";
+  document.getElementById('confText').textContent = "Confidence: "+conf+"% • Based on "+ticks.length+" REAL ticks";
+}
+connect();
+</script>
 </body>
 </html>
